@@ -49,7 +49,7 @@ def parse_and_save_nav(scheme_name, scheme_code, data):
         return False
     
     df = pd.DataFrame(nav_list)
-    df['date'] = pd.to_datetime(df['date'])
+    df['date'] = pd.to_datetime(df['date'], format='%d-%m-%Y', errors='coerce')
     df['nav'] = pd.to_numeric(df['nav'], errors='coerce')
     df['scheme_code'] = scheme_code
     df['scheme_name'] = scheme_name
